@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>てのひらサロン・収益適性診断</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f6f1; color: #333; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { font-size: 1.2rem; color: #d4a373; text-align: center; margin-bottom: 25px; }
+        .question { display: none; }
+        .question.active { display: block; }
+        .btn-list { list-style: none; padding: 0; }
+        .btn-item { margin-bottom: 15px; }
+        button { width: 100%; padding: 15px; border: 2px solid #d4a373; background: #fff; color: #d4a373; border-radius: 8px; cursor: pointer; font-size: 1rem; transition: 0.3s; }
+        button:hover { background: #d4a373; color: #fff; }
+        .result { display: none; text-align: center; }
+        .result h2 { color: #d4a373; }
+        .result-text { margin: 20px 0; text-align: left; background: #fff9f0; padding: 15px; border-radius: 10px; }
+        .final-btn { display: block; width: 100%; padding: 18px; margin-top: 15px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 1.1rem; border: none; cursor: pointer; }
+        .line-btn { background-color: #06C755; color: white; }
+        .lp-btn { background-color: #d4a373; color: white; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>今のあなたにぴったりの<br>「収益の育て方」診断</h1>
+
+    <div class="question active" id="q1">
+        <p><strong>問1：現在のあなたの状況に一番近いものは？</strong></p>
+        <div class="btn-list">
+            <div class="btn-item"><button onclick="next(1, 'kaigo')">介護中である</button></div>
+            <div class="btn-item"><button onclick="next(1, 'toubyou')">闘病中である</button></div>
+            <div class="btn-item"><button onclick="next(1, 'pro')">介護職・対人援助職である</button></div>
+        </div>
+    </div>
+
+    <div class="question" id="q2">
+        <p><strong>問2：1日のうち、スマホを触れる時間は？</strong></p>
+        <div class="btn-list">
+            <div class="btn-item"><button onclick="next(2)">合計30分〜1時間（スキマ時間）</button></div>
+            <div class="btn-item"><button onclick="next(2)">夜など、まとまって1〜2時間</button></div>
+            <div class="btn-item"><button onclick="next(2)">日によってバラバラ</button></div>
+        </div>
+    </div>
+
+    <div class="question" id="q3">
+        <p><strong>問3：収益を得る上で、一番の不安は？</strong></p>
+        <div class="btn-list">
+            <div class="btn-item"><button onclick="next(3)">具体的に何をすればいいか不明</button></div>
+            <div class="btn-item"><button onclick="next(3)">自分に継続できるか心配</button></div>
+            <div class="btn-item"><button onclick="next(3)">ネットの情報が怪しくて怖い</button></div>
+        </div>
+    </div>
+
+    <div class="question" id="q4">
+        <p><strong>問4：今の生活に「プラスの収入」があったら？</strong></p>
+        <div class="btn-list">
+            <div class="btn-item"><button onclick="showResult()">将来への安心感がほしい</button></div>
+            <div class="btn-item"><button onclick="showResult()">自分のためにお金を使いたい</button></div>
+            <div class="btn-item"><button onclick="showResult()">心に余裕を持って今の仕事やケアを続けたい</button></div>
+        </div>
+    </div>
+
+    <div class="result" id="result">
+        <h2>診断結果</h2>
+        <div class="result-text" id="resultText"></div>
+        <p>「てのひらサロン」では、あなたの環境に合わせた具体的な実践ステップを公開しています。</p>
+        <a href="https://lin.ee/tpyekuX" class="final-btn line-btn">まずは公式LINEで裏技を見る</a>
+        <a href="https://e8yze.hp.peraichi.com" class="final-btn lp-btn">サロンの詳細（1期生募集）を見る</a>
+    </div>
+</div>
+
+<script>
+    let userType = '';
+
+    function next(current, type) {
+        if (type) userType = type;
+        document.getElementById('q' + current).classList.remove('active');
+        document.getElementById('q' + (current + 1)).classList.add('active');
+    }
+
+    function showResult() {
+        document.getElementById('q4').classList.remove('active');
+        const resultArea = document.getElementById('result');
+        const textDiv = document.getElementById('resultText');
+        resultArea.style.display = 'block';
+
+        if (userType === 'kaigo') {
+            textDiv.innerHTML = "<strong>【介護中の方へ】</strong><br>日々、誰かのために尽くしているあなたは素晴らしいです。今の生活を変えずに、細切れの時間をお金に変える「賢い仕組み」がてのひらサロンにはあります。まずは自分を癒すための収入を作りましょう。";
+        } else if (userType === 'toubyou') {
+            textDiv.innerHTML = "<strong>【闘病中の方へ】</strong><br>体調を優先しながら、自分のペースで社会と繋がれる方法があります。無理な労働ではなく、今のあなたができる範囲で最大の結果を出す「裏技」を、サロンの仲間と一緒に学びましょう。";
+        } else {
+            textDiv.innerHTML = "<strong>【サポート職の方へ】</strong><br>人のために頑張るあなたこそ、報われるべきです。専門職としての知識を活かしつつ、労働集約型から抜け出す「第2の収益の柱」をてのひらサロンで見つけてください。";
+        }
+    }
+</script>
+
+</body>
+</html>
